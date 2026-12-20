@@ -483,10 +483,10 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
     function ltr(s){ return '<bdi dir="ltr">'+s+'</bdi>'; }
     var rows=[
       ["الحمل الأساسي: "+ltr(fmt(r.area,1)+" م² × ٦٠٠"), fmt(r.base)+" BTU", false],
-      ["ارتفاع السقف "+ltr("×"+fmt(r.hMul,2)), unit(r.hAdd), true],
-      ["الشمس: "+SUNN[state.sun]+" "+ltr("×"+fmt(r.sunMul,2)), unit(r.sunAdd), true],
-      ["العزل: "+INSN[state.ins]+" "+ltr("×"+fmt(r.insMul,2)), unit(r.insAdd), true],
-      ["الدور: "+FLRN[state.flr]+" "+ltr("×"+fmt(r.flrMul,2)), unit(r.flrAdd), true],
+      ["ارتفاع السقف "+ltr("×"+fmt(r.hMul,3)), unit(r.hAdd), true],
+      ["الشمس: "+SUNN[state.sun]+" "+ltr("×"+fmt(r.sunMul,3)), unit(r.sunAdd), true],
+      ["العزل: "+INSN[state.ins]+" "+ltr("×"+fmt(r.insMul,3)), unit(r.insAdd), true],
+      ["الدور: "+FLRN[state.flr]+" "+ltr("×"+fmt(r.flrMul,3)), unit(r.flrAdd), true],
       ["الأفراد فوق اثنين: "+ltr(fmt(Math.max(0,state.ppl-2))+" × ٦٠٠"), unit(r.pplX), true],
       ["الأجهزة: "+ltr(fmt(state.dev)+" × ٤٠٠"), unit(r.devX), true],
       ["الإجمالي قبل التقريب", fmt(r.raw)+" BTU", false]
