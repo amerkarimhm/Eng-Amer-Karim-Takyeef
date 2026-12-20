@@ -352,8 +352,8 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">التركيب</div>
-      <h2>أربعة قرارات تحدد جودة التبريد بعد الشراء</h2>
-      <p>السعة الصحيحة لا تُعوّض تركيبًا خاطئًا. هذه النقاط الأربع هي التي تُفرق بين غرفة تُبرَّد في دقائق وغرفة تعمل فيها الوحدة طوال اليوم دون نتيجة.</p>
+      <h2>ستة قرارات تحدد جودة التبريد بعد الشراء</h2>
+      <p>السعة الصحيحة لا تُعوّض تركيبًا خاطئًا. هذه النقاط الست هي التي تُفرق بين غرفة تُبرَّد في دقائق وغرفة تعمل فيها الوحدة طوال اليوم دون نتيجة.</p>
     </div>
     <div class="grid3">
       <div class="card"><div class="ic">١</div><h3>موضع الوحدة الداخلية</h3><p>على الحائط الطويل، في الأعلى، بحيث يمرّ الهواء البارد على أطول مسافة ممكنة في الغرفة ويعود إلى الوحدة من الجهة المقابلة. تجنّب تثبيتها في زاوية ضيقة أو فوق باب يفتح ويغلق باستمرار.</p></div>
@@ -474,20 +474,22 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
     var pct=Math.max(0,Math.min(1,r.raw/60000))*100;
     document.getElementById("scaleFill").style.width=pct.toFixed(1)+"%";
 
-    function sign(v){ return (v>=0?"+":"−")+fmt(Math.abs(v)); }
+    function unit(v){ var s=sign(v); return s==="بدون تغيير"?s:s+" BTU"; }
+    function sign(v){ return v===0?"بدون تغيير":(v>0?"+":"−")+fmt(Math.abs(v)); }
     var rows=[
       ["الحمل الأساسي: "+fmt(r.area,1)+" م² × ٦٠٠", fmt(r.base)+" BTU", false],
-      ["ارتفاع السقف (×"+fmt(r.hMul,2)+")", sign(r.hAdd)+" BTU", true],
-      ["الشمس: "+SUNN[state.sun]+" (×"+fmt(r.sunMul,2)+")", sign(r.sunAdd)+" BTU", true],
-      ["العزل: "+INSN[state.ins]+" (×"+fmt(r.insMul,2)+")", sign(r.insAdd)+" BTU", true],
-      ["الدور: "+FLRN[state.flr]+" (×"+fmt(r.flrMul,2)+")", sign(r.flrAdd)+" BTU", true],
-      ["الأفراد فوق اثنين: "+fmt(Math.max(0,state.ppl-2))+" × ٦٠٠", sign(r.pplX)+" BTU", true],
-      ["الأجهزة: "+fmt(state.dev)+" × ٤٠٠", sign(r.devX)+" BTU", true],
+      ["ارتفاع السقف (×"+fmt(r.hMul,2)+")", unit(r.hAdd), true],
+      ["الشمس: "+SUNN[state.sun]+" (×"+fmt(r.sunMul,2)+")", unit(r.sunAdd), true],
+      ["العزل: "+INSN[state.ins]+" (×"+fmt(r.insMul,2)+")", unit(r.insAdd), true],
+      ["الدور: "+FLRN[state.flr]+" (×"+fmt(r.flrMul,2)+")", unit(r.flrAdd), true],
+      ["الأفراد فوق اثنين: "+fmt(Math.max(0,state.ppl-2))+" × ٦٠٠", unit(r.pplX), true],
+      ["الأجهزة: "+fmt(state.dev)+" × ٤٠٠", unit(r.devX), true],
       ["الإجمالي قبل التقريب", fmt(r.raw)+" BTU", false]
     ];
     var html="";
     for(var i=0;i<rows.length;i++){
-      var b=rows[i][2]?"font-weight:700;color:"+(rows[i][1].charAt(0)==="−"?"#ffc0ad":"var(--cy)")+";":"";
+      var c=rows[i][1].charAt(0)==="−"?"#ffc0ad":(rows[i][1]==="بدون تغيير"?"#9db9c6":"var(--cy)");
+      var b=rows[i][2]?"font-weight:700;color:"+c+";":"";
       html+='<li><span>'+rows[i][0]+'</span><b style="'+b+'">'+rows[i][1]+'</b></li>';
     }
     document.getElementById("breakList").innerHTML=html;
