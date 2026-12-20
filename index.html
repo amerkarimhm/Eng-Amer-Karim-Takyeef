@@ -228,7 +228,7 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
       <div class="sofa"><span class="back"></span><span class="seat"></span><span class="leg l"></span><span class="leg r"></span></div>
       <div class="plant"><span class="leaf a"></span><span class="leaf b"></span><span class="leaf c"></span><span class="pot"></span></div>
       <div class="floor"></div>
-      <div class="thermo">الغرفة <b id="sceneTemp">٢٤</b> °م</div>
+      <div class="thermo">حرارة الغرفة <b id="sceneTemp">٢٤</b> درجة</div>
     </div>
   </div>
 </div>
@@ -476,14 +476,15 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
 
     function unit(v){ var s=sign(v); return s==="بدون تغيير"?s:s+" BTU"; }
     function sign(v){ return v===0?"بدون تغيير":(v>0?"+":"−")+fmt(Math.abs(v)); }
+    function ltr(s){ return '<bdi dir="ltr">'+s+'</bdi>'; }
     var rows=[
-      ["الحمل الأساسي: "+fmt(r.area,1)+" م² × ٦٠٠", fmt(r.base)+" BTU", false],
-      ["ارتفاع السقف (×"+fmt(r.hMul,2)+")", unit(r.hAdd), true],
-      ["الشمس: "+SUNN[state.sun]+" (×"+fmt(r.sunMul,2)+")", unit(r.sunAdd), true],
-      ["العزل: "+INSN[state.ins]+" (×"+fmt(r.insMul,2)+")", unit(r.insAdd), true],
-      ["الدور: "+FLRN[state.flr]+" (×"+fmt(r.flrMul,2)+")", unit(r.flrAdd), true],
-      ["الأفراد فوق اثنين: "+fmt(Math.max(0,state.ppl-2))+" × ٦٠٠", unit(r.pplX), true],
-      ["الأجهزة: "+fmt(state.dev)+" × ٤٠٠", unit(r.devX), true],
+      ["الحمل الأساسي: "+ltr(fmt(r.area,1)+" م² × ٦٠٠"), fmt(r.base)+" BTU", false],
+      ["ارتفاع السقف "+ltr("×"+fmt(r.hMul,2)), unit(r.hAdd), true],
+      ["الشمس: "+SUNN[state.sun]+" "+ltr("×"+fmt(r.sunMul,2)), unit(r.sunAdd), true],
+      ["العزل: "+INSN[state.ins]+" "+ltr("×"+fmt(r.insMul,2)), unit(r.insAdd), true],
+      ["الدور: "+FLRN[state.flr]+" "+ltr("×"+fmt(r.flrMul,2)), unit(r.flrAdd), true],
+      ["الأفراد فوق اثنين: "+ltr(fmt(Math.max(0,state.ppl-2))+" × ٦٠٠"), unit(r.pplX), true],
+      ["الأجهزة: "+ltr(fmt(state.dev)+" × ٤٠٠"), unit(r.devX), true],
       ["الإجمالي قبل التقريب", fmt(r.raw)+" BTU", false]
     ];
     var html="";
