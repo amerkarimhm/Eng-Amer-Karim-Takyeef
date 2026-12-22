@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تكييف — Eng Amer Karim · AK125 | حاسبة سعة التكييف BTU والطن والحصان</title>
+<meta name="description" content="حاسبة سعة التكييف المناسبة للغرفة: المساحة والارتفاع والشمس والعزل وعدد الأفراد والأجهزة، ثم أقرب سعة قياسية بالـ BTU والطن وقدرة الحصان ونوع الوحدة.">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="تكييف — Eng Amer Karim · AK125">
+<meta property="og:description" content="احسب سعة التكييف المناسبة لغرفتك بالـ BTU والطن والحصان، مع جدول السعات القياسية ونصائح التركيب.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","jobTitle":"Engineer","sameAs":["https://github.com/amerkarimhm","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
+</script>
+<style>
+:root{
+  --bg:#08131a; --bg2:#0d1f2a; --card:#102833; --line:#1d3b48;
+  --ink:#eaf6fa; --mut:#9db9c6; --cy:#43d9c8; --cy2:#1fa9a0;
+  --sun:#ffb85c; --warn:#ff8a6b;
+  --r:16px;
+  --ff:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:linear-gradient(180deg,#08131a 0%,#0a1a22 60%,#08131a 100%);color:var(--ink);font-family:var(--ff);line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--cy);text-decoration:none}
+h1,h2,h3{line-height:1.45;margin:0 0 12px}
+h1{font-size:clamp(1.6rem,4.4vw,2.6rem);font-weight:800}
+h2{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(8,19,26,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .inner{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.98rem}
+.badge{border:1px solid var(--cy2);color:var(--cy);border-radius:999px;padding:2px 10px;font-size:.78rem;letter-spacing:.5px}
+nav.mainnav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav.mainnav a{color:var(--mut);font-size:.9rem;padding:6px 10px;border-radius:9px;transition:.18s}
+nav.mainnav a:hover,nav.mainnav a:focus{color:var(--ink);background:#12303c}
+.snd{margin-inline-start:6px;background:#12303c;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;cursor:pointer;font-family:inherit}
+.snd:hover{border-color:var(--cy2)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(1100px 420px at 78% -12%,#12414a 0%,#0b1e27 58%,#08131a 100%)}
+.hero .inner{padding:56px 20px 96px;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center}
+.hero h1 span.hl{color:var(--cy)}
+.hero p.lead{color:#c8dfe7;font-size:1.03rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{border:1px solid var(--line);background:#0e2530;border-radius:999px;padding:6px 13px;font-size:.84rem;color:#cfe6ee}
+.chip b{color:var(--cy);font-weight:700}
+
+/* scene */
+.scene{position:relative;height:340px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,#0f2b36 0%,#0c2029 100%);overflow:hidden}
+.scene .cap{position:absolute;top:10px;left:14px;font-size:.74rem;color:#7fa3b0;letter-spacing:.3px;z-index:5}
+.floor{position:absolute;left:0;right:0;bottom:0;height:52px;background:
+  repeating-linear-gradient(90deg,#153b47 0 1px,#0e2831 1px 58px),linear-gradient(180deg,#163b47,#0c2029);border-top:1px solid #245863}
+.wall{position:absolute;left:0;right:0;top:0;bottom:52px;background:radial-gradient(600px 220px at 70% 0%,#14414c,#0d2530 70%)}
+.win{position:absolute;top:52px;left:26px;width:104px;height:120px;border:2px solid #2f6874;border-radius:7px;background:linear-gradient(165deg,#2a6f80,#143d49);box-shadow:inset 0 0 22px rgba(90,220,230,.18)}
+.win:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#2f6874;transform:translateX(-50%)}
+.win:before{content:"";position:absolute;top:50%;left:0;right:0;height:2px;background:#2f6874;transform:translateY(-50%)}
+.sun{position:absolute;top:60px;left:44px;width:22px;height:22px;border-radius:50%;background:#ffcf8a;box-shadow:0 0 22px 8px rgba(255,190,110,.45);animation:sun 6s ease-in-out infinite}
+@keyframes sun{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+.beam{position:absolute;left:26px;top:172px;width:300px;height:60px;background:linear-gradient(100deg,rgba(255,206,138,.30),rgba(255,206,138,0) 78%);clip-path:polygon(0 0,100% 58%,100% 100%,0 42%);filter:blur(1px);animation:beam 7s ease-in-out infinite}
+@keyframes beam{0%,100%{opacity:.55}50%{opacity:.9}}
+.unit{position:absolute;top:34px;right:28px;width:186px;height:54px;border-radius:13px;background:linear-gradient(180deg,#f7fbfc,#c6d7dd);box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 -3px 0 rgba(0,0,0,.08)}
+.unit:after{content:"";position:absolute;left:14px;right:14px;bottom:9px;height:7px;border-radius:4px;background:repeating-linear-gradient(90deg,#8ea6ad 0 3px,#b8c9cf 3px 6px)}
+.unit .led{position:absolute;right:14px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);animation:led 2.6s infinite}
+.unit .brandline{position:absolute;left:16px;top:14px;width:52px;height:3px;border-radius:2px;background:#a9bcc3}
+@keyframes led{0%,100%{opacity:.3}50%{opacity:1}}
+.flow{position:absolute;right:34px;top:88px;width:260px;height:180px;pointer-events:none}
+.flow path{fill:none;stroke:url(#fg);stroke-width:3;stroke-linecap:round;stroke-dasharray:26 16;animation:flowmove 2.6s linear infinite}
+.flow path:nth-child(2){animation-delay:.5s;opacity:.85}
+.flow path:nth-child(3){animation-delay:1s;opacity:.7}
+.flow path:nth-child(4){animation-delay:1.5s;opacity:.55}
+@keyframes flowmove{0%{stroke-dashoffset:84}100%{stroke-dashoffset:0}}
+.sofa{position:absolute;bottom:52px;left:150px;width:132px;height:56px}
+.sofa .seat{position:absolute;left:0;right:0;bottom:0;height:26px;border-radius:8px;background:#1c4a56;border:1px solid #2c6a78}
+.sofa .back{position:absolute;left:6px;right:6px;bottom:22px;height:26px;border-radius:8px 8px 4px 4px;background:#215460;border:1px solid #2c6a78}
+.sofa .leg{position:absolute;bottom:-6px;width:5px;height:8px;background:#2c6a78;border-radius:2px}
+.sofa .leg.l{left:12px}.sofa .leg.r{right:12px}
+.plant{position:absolute;bottom:52px;left:300px;width:26px;height:44px}
+.plant .pot{position:absolute;bottom:0;left:2px;right:2px;height:18px;border-radius:3px 3px 7px 7px;background:#2c6a78}
+.plant .leaf{position:absolute;bottom:16px;width:10px;height:26px;border-radius:50% 50% 40% 40%;background:#2f8d78;transform-origin:bottom center}
+.plant .leaf.a{left:6px;transform:rotate(-16deg)}
+.plant .leaf.b{left:11px;transform:rotate(4deg);background:#37a88c}
+.plant .leaf.c{left:15px;transform:rotate(18deg)}
+.thermo{position:absolute;bottom:12px;right:24px;display:flex;align-items:center;gap:8px;background:rgba(8,19,26,.8);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;color:#cfe6ee;z-index:4}
+.thermo b{color:var(--cy);font-size:1rem}
+
+/* sections */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{max-width:70ch;margin-bottom:26px}
+.sec-head p{color:var(--mut)}
+.eyebrow{color:var(--cy);font-size:.82rem;letter-spacing:1.4px;margin-bottom:6px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.92rem;margin-bottom:7px;color:#d8ecf2}
+.field .row{display:flex;align-items:center;gap:12px}
+.field input[type=range]{flex:1;-webkit-appearance:none;height:6px;border-radius:6px;background:#173d49;outline:none}
+.field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--cy);border:2px solid #08222a;cursor:pointer}
+.field input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--cy);border:2px solid #08222a;cursor:pointer}
+.val{min-width:74px;text-align:center;background:#0b2530;border:1px solid var(--line);border-radius:9px;padding:4px 8px;font-weight:700;color:var(--cy);font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;min-width:96px;background:#0b2530;border:1px solid var(--line);color:#cfe6ee;border-radius:10px;padding:9px 10px;font-size:.88rem;cursor:pointer;font-family:inherit;transition:.16s}
+.seg button:hover{border-color:#2a6473}
+.seg button[aria-pressed=true]{background:#14424c;border-color:var(--cy2);color:#fff;box-shadow:inset 0 0 0 1px rgba(67,217,200,.35)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.presets button{background:#0d2b36;border:1px dashed #2a6473;color:#bfe4ec;border-radius:999px;padding:7px 13px;font-size:.84rem;cursor:pointer;font-family:inherit}
+.presets button:hover{background:#123a46}
+.res{background:linear-gradient(180deg,#11323d,#0c2530);border:1px solid #2a6473;border-radius:var(--r);padding:22px;position:sticky;top:76px}
+.res .lab{color:var(--mut);font-size:.86rem}
+.res .big{font-size:clamp(2.1rem,7vw,3rem);font-weight:800;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+.res .big small{font-size:.9rem;color:var(--cy);font-weight:700;margin-inline-start:6px}
+.res .alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.res .alt div{background:#0a2029;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.res .alt b{display:block;color:var(--cy);font-size:1.12rem;font-variant-numeric:tabular-nums}
+.res .alt span{font-size:.8rem;color:var(--mut)}
+.scale{margin-top:18px}
+.scale .track{position:relative;height:12px;border-radius:8px;background:#0a2029;border:1px solid var(--line);overflow:hidden}
+.scale .fill{position:absolute;inset-block:0;right:0;background:linear-gradient(90deg,var(--cy2),var(--cy));width:0;transition:width .35s}
+.scale .marks{display:flex;justify-content:space-between;font-size:.72rem;color:#7fa3b0;margin-top:6px}
+.note{font-size:.85rem;color:var(--mut);margin-top:14px}
+.note.warn{color:#ffc0ad;background:rgba(255,138,107,.09);border:1px solid rgba(255,138,107,.32);border-radius:10px;padding:10px 12px}
+.break{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.break h4{margin:0 0 10px;font-size:.92rem;color:#d8ecf2;font-weight:700}
+.break ul{list-style:none;margin:0;padding:0;font-size:.87rem}
+.break li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.06);color:var(--mut)}
+.break li b{color:#eaf6fa;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--cy2);color:#04222a;border:none;border-radius:11px;padding:11px 18px;font-size:.94rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.16s}
+.btn:hover{background:var(--cy)}
+.btn.ghost{background:transparent;border:1px solid #2a6473;color:#cfe6ee}
+.btn.ghost:hover{background:#12303c}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#0c2530}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}
+thead th{background:#0f2c37;color:#cfe6ee;font-weight:700;font-size:.88rem;position:sticky;top:0}
+tbody tr:hover{background:#0e2a35}
+tbody td b{color:var(--cy)}
+tbody tr:last-child td{border-bottom:none}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{color:#eaf6fa;margin-bottom:6px}
+.card p{color:var(--mut);font-size:.92rem;margin:0}
+.card .ic{width:34px;height:34px;border-radius:10px;background:#12414a;color:var(--cy);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;color:#eaf6fa;font-size:.97rem}
+details p{color:var(--mut);font-size:.92rem;margin:10px 0 0}
+
+/* footer */
+footer{padding:40px 0 54px;color:var(--mut);font-size:.9rem}
+footer .inner{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .links{display:flex;gap:14px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#14424c;border:1px solid var(--cy2);color:#fff;border-radius:999px;padding:10px 20px;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:920px){
+  .hero .inner{grid-template-columns:1fr;padding:44px 20px 80px}
+  .scene{height:280px}
+  .calc{grid-template-columns:1fr}
+  .res{position:static}
+  .grid3{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .hero .inner{padding:36px 18px 72px}
+  .scene{height:250px}
+  .unit{width:132px;right:16px;top:20px;height:44px}
+  .air{right:22px;top:72px}
+  .win{width:78px;height:104px;left:16px;top:38px}
+  .sunray{left:92px;width:110px}
+  nav.mainnav a{padding:6px 8px;font-size:.85rem}
+  .sofa{left:18px;width:112px;height:48px}
+  .sofa .seat{height:22px}.sofa .back{height:22px;bottom:18px}
+  .plant{left:142px;bottom:52px;width:22px;height:38px}
+  .plant .leaf{height:22px}
+  .res .alt{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <div class="brand"><span class="badge">AK125</span> Eng Amer Karim</div>
+    <nav class="mainnav">
+      <a href="#calc">الحاسبة</a>
+      <a href="#cost">التكلفة</a>
+      <a href="#jadwal">جدول السعات</a>
+      <a href="#tarkeeb">التركيب</a>
+      <a href="#asela">أسئلة</a>
+    </nav>
+    <button class="snd" id="sndBtn" aria-pressed="true">الصوت: مفتوح</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="inner">
+    <div>
+      <h1>سعة التكييف المناسبة <span class="hl">لغرفتك</span>، محسوبة لا مُقدّرة</h1>
+      <p class="lead">أدخل أبعاد الغرفة وارتفاع السقف واتجاه الشمس والعزل وعدد الأفراد والأجهزة، وستحصل على السعة المطلوبة بالـ BTU، وأقرب سعة قياسية في السوق، وما يقابلها بالطن وبقدرة الحصان، مع تفسير كل عامل أضاف أو خصم من الحمل الحراري.</p>
+      <div class="chips">
+        <span class="chip">الحمل الأساسي <b>٦٠٠ BTU</b> لكل متر مربع</span>
+        <span class="chip">السعات القياسية <b>٨</b> سعات</span>
+        <span class="chip">النتيجة تُحدَّث لحظيًا</span>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="cap">مقطع جانبي لغرفة واحدة</div>
+      <div class="wall"></div>
+      <div class="win"></div>
+      <div class="sun"></div>
+      <div class="beam"></div>
+      <div class="unit"><span class="led"></span><span class="brandline"></span></div>
+      <svg class="flow" viewBox="0 0 260 180" preserveAspectRatio="none">
+        <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#43d9c8" stop-opacity="0"/>
+          <stop offset="55%" stop-color="#43d9c8" stop-opacity=".95"/>
+          <stop offset="100%" stop-color="#43d9c8" stop-opacity=".25"/>
+        </linearGradient></defs>
+        <path d="M254 8 C 210 18, 170 40, 130 66"/>
+        <path d="M254 44 C 205 56, 160 78, 112 104"/>
+        <path d="M254 82 C 200 96, 150 118, 96 140"/>
+        <path d="M254 120 C 198 134, 146 152, 88 168"/>
+      </svg>
+      <div class="sofa"><span class="back"></span><span class="seat"></span><span class="leg l"></span><span class="leg r"></span></div>
+      <div class="plant"><span class="leaf a"></span><span class="leaf b"></span><span class="leaf c"></span><span class="pot"></span></div>
+      <div class="floor"></div>
+      <div class="thermo">حرارة الغرفة <b id="sceneTemp">٢٤</b> درجة</div>
+    </div>
+  </div>
+</div>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">الحاسبة</div>
+      <h2>احسب السعة المطلوبة لغرفتك</h2>
+      <p>كل قيمة تُحسب في المتصفح مباشرة. الحساب يبدأ من مساحة الأرضية، ثم يُعدَّل بعوامل الشمس والعزل والدور وارتفاع السقف، ثم تُضاف أحمال الأفراد والأجهزة.</p>
+    </div>
+
+    <div class="calc">
+      <div class="panel">
+        <div class="presets" id="presets">
+          <button type="button" data-p="bed">غرفة نوم ٤×٣٫٥</button>
+          <button type="button" data-p="living">صالة ٦×٥</button>
+          <button type="button" data-p="office">مكتب ٨×٦</button>
+          <button type="button" data-p="small">غرفة صغيرة ٣×٣</button>
+        </div>
+
+        <div class="field">
+          <label for="len">طول الغرفة</label>
+          <div class="row"><input id="len" type="range" min="2" max="12" step="0.1" value="4"><span class="val" id="lenV">٤ م</span></div>
+        </div>
+        <div class="field">
+          <label for="wid">عرض الغرفة</label>
+          <div class="row"><input id="wid" type="range" min="2" max="12" step="0.1" value="3.5"><span class="val" id="widV">٣٫٥ م</span></div>
+        </div>
+        <div class="field">
+          <label for="hgt">ارتفاع السقف</label>
+          <div class="row"><input id="hgt" type="range" min="2.2" max="4" step="0.1" value="2.7"><span class="val" id="hgtV">٢٫٧ م</span></div>
+        </div>
+
+        <div class="field">
+          <label id="sunLbl">اتجاه الشمس على الغرفة</label>
+          <div class="seg" id="sunSeg" role="group" aria-labelledby="sunLbl">
+            <button type="button" data-v="shade" aria-pressed="false">مظللة</button>
+            <button type="button" data-v="side" aria-pressed="true">شرق أو غرب</button>
+            <button type="button" data-v="south" aria-pressed="false">جنوبية</button>
+            <button type="button" data-v="roof" aria-pressed="false">سقف مباشر</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="insLbl">حالة العزل في الجدران والنوافذ</label>
+          <div class="seg" id="insSeg" role="group" aria-labelledby="insLbl">
+            <button type="button" data-v="good" aria-pressed="false">جيد</button>
+            <button type="button" data-v="avg" aria-pressed="true">متوسط</button>
+            <button type="button" data-v="poor" aria-pressed="false">ضعيف</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="flrLbl">الدور</label>
+          <div class="seg" id="flrSeg" role="group" aria-labelledby="flrLbl">
+            <button type="button" data-v="ground" aria-pressed="false">أرضي</button>
+            <button type="button" data-v="mid" aria-pressed="true">متوسط</button>
+            <button type="button" data-v="top" aria-pressed="false">الأخير</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ppl">عدد الأفراد في الغرفة عادةً</label>
+          <div class="row"><input id="ppl" type="range" min="1" max="8" step="1" value="2"><span class="val" id="pplV">٢</span></div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="dev">أجهزة تُصدر حرارة (تلفاز، حاسب، إضاءة قوية)</label>
+          <div class="row"><input id="dev" type="range" min="0" max="5" step="1" value="1"><span class="val" id="devV">١</span></div>
+        </div>
+      </div>
+
+      <div class="res" id="resCard">
+        <div class="lab">السعة المطلوبة لغرفتك</div>
+        <div class="big"><span id="btuOut">٨٬٨٠٠</span><small>BTU</small></div>
+        <div class="alt">
+          <div><b id="tonOut">٠٫٧٥</b><span>طن تبريد</span></div>
+          <div><b id="hpOut">١٫١٠</b><span>قدرة الحصان تقريبًا</span></div>
+        </div>
+
+        <div class="scale">
+          <div class="track"><div class="fill" id="scaleFill"></div></div>
+          <div class="marks"><span>٩٬٠٠٠</span><span>٢٤٬٠٠٠</span><span>٦٠٬٠٠٠</span></div>
+        </div>
+
+        <div class="break">
+          <h4>أقرب سعة قياسية في السوق</h4>
+          <p style="margin:0 0 6px;font-size:1.02rem;color:#fff"><b id="stdOut" style="color:var(--cy)">٩٬٠٠٠ BTU</b> — <span id="unitOut">وحدة شباك أو سبليت</span></p>
+          <ul id="breakList"></ul>
+        </div>
+
+        <div id="warnBox" class="note warn" hidden></div>
+        <div class="note">المساحة المحسوبة: <b id="areaOut" style="color:#eaf6fa">١٤ م²</b> — الحمل قبل التقريب: <b id="rawOut" style="color:#eaf6fa">٨٬٨٠٠ BTU</b></div>
+
+        <div class="actions">
+          <button class="btn" id="copyBtn" type="button">انسخ النتيجة</button>
+          <button class="btn ghost" id="resetBtn" type="button">إعادة الضبط</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="cost">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">الكميات والتكلفة</div>
+      <h2>الوحدة بتتكلف كام في الحقيقة؟</h2>
+      <p>السعر اللي بتشوفه على الوحدة مش كل الفلوس. هنا تحسب سعر الوحدة بالسعة اللي طلعتلك، وبنود التركيب (مواسير نحاس وكابل وحوامل وقاطع ومصنعية)، وتكلفة الكهرباء الشهرية، والفرق بين الوحدة العادية والإنفرتر وسنين استرداد الفرق.</p>
+    </div>
+
+    <div class="calc">
+      <div class="panel">
+        <div class="field">
+          <label id="kindLbl">نوع الوحدة</label>
+          <div class="seg" id="kindSeg" role="group" aria-labelledby="kindLbl">
+            <button type="button" data-v="std" aria-pressed="true">عادي</button>
+            <button type="button" data-v="inv" aria-pressed="false">إنفرتر</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pipe">طول مواسير النحاس</label>
+          <div class="row"><input id="pipe" type="range" min="1" max="25" step="0.5" value="4"><span class="val" id="pipeV">٤ م</span></div>
+        </div>
+        <div class="field">
+          <label for="wire">طول كابل الكهرباء</label>
+          <div class="row"><input id="wire" type="range" min="1" max="40" step="1" value="6"><span class="val" id="wireV">٦ م</span></div>
+        </div>
+        <div class="field">
+          <label for="hrs">ساعات التشغيل في اليوم</label>
+          <div class="row"><input id="hrs" type="range" min="1" max="24" step="1" value="8"><span class="val" id="hrsV">٨ ساعات</span></div>
+        </div>
+        <div class="field">
+          <label for="days">أيام التشغيل في الشهر</label>
+          <div class="row"><input id="days" type="range" min="1" max="31" step="1" value="30"><span class="val" id="daysV">٣٠ يوم</span></div>
+        </div>
+        <div class="field">
+          <label for="tariff">سعر الكهرباء (جنيه لكل ك.و.س)</label>
+          <div class="row"><input id="tariff" type="range" min="0.5" max="10" step="0.05" value="2.2"><span class="val" id="tariffV">٢٫٢٠ جنيه</span></div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="pUnit">سعر الوحدة اللي لقيتها (جنيه) — سيبها صفر لسعر السوق</label>
+          <div class="row"><input id="pUnit" type="range" min="0" max="150000" step="500" value="0"><span class="val" id="pUnitV">سعر السوق</span></div>
+        </div>
+      </div>
+
+      <div class="res" id="costCard">
+        <div class="lab">إجمالي اللي هتدفعه</div>
+        <div class="big"><span id="totOut">٠</span><small>جنيه</small></div>
+        <div class="alt">
+          <div><b id="unitPOut">٠</b><span>سعر الوحدة</span></div>
+          <div><b id="instOut">٠</b><span>التركيب</span></div>
+        </div>
+        <div class="break">
+          <h4>بنود التركيب</h4>
+          <ul id="instList"></ul>
+        </div>
+        <div class="break">
+          <h4>الكهرباء</h4>
+          <ul id="elecList"></ul>
+        </div>
+        <div id="costWarn" class="note warn" hidden></div>
+        <div class="note" id="costNote"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jadwal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">الجدول المرجعي</div>
+      <h2>السعات القياسية وما تغطيه من مساحة</h2>
+      <p>المساحات في الجدول محسوبة على الحمل الأساسي ٦٠٠ BTU للمتر المربع في ظروف متوسطة: سقف ٢٫٧ متر، عزل متوسط، تعرّض محدود للشمس، فردان وجهاز واحد. أي ظرف أقسى يرفع السعة المطلوبة، ولذلك تُقرأ المساحة كحد أعلى تقريبي لا كقاعدة ثابتة.</p>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>السعة (BTU)</th><th>طن التبريد</th><th>قدرة الحصان</th><th>مساحة تقريبية</th><th>النوع الشائع</th></tr></thead>
+        <tbody id="stdTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="tarkeeb">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">التركيب</div>
+      <h2>ستة قرارات تحدد جودة التبريد بعد الشراء</h2>
+      <p>السعة الصحيحة لا تُعوّض تركيبًا خاطئًا. هذه النقاط الست هي التي تُفرق بين غرفة تُبرَّد في دقائق وغرفة تعمل فيها الوحدة طوال اليوم دون نتيجة.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="ic">١</div><h3>موضع الوحدة الداخلية</h3><p>على الحائط الطويل، في الأعلى، بحيث يمرّ الهواء البارد على أطول مسافة ممكنة في الغرفة ويعود إلى الوحدة من الجهة المقابلة. تجنّب تثبيتها في زاوية ضيقة أو فوق باب يفتح ويغلق باستمرار.</p></div>
+      <div class="card"><div class="ic">٢</div><h3>اتجاه الهواء</h3><p>الريشات تُوجَّه أفقيًا وبعيدًا عن الجالسين، لا مباشرة على الرأس. الهواء المباشر يسبب إزعاجًا صحيًا، والهواء غير الموزّع يترك بقعًا باردة وأخرى حارة في الغرفة نفسها.</p></div>
+      <div class="card"><div class="ic">٣</div><h3>الوحدة الخارجية</h3><p>تحتاج هواءً متجددًا ومسافة فاصلة عن الحائط، وبعيدة عن مصادر الحرارة وعن الغاز الخارج من وحدات أخرى. حبسها في مكان مغلق أو تكديسها ملاصقة لوحدة مجاورة يرفع الضغط ويقصّر عمر الضاغط.</p></div>
+      <div class="card"><div class="ic">٤</div><h3>خط الفريون والتصريف</h3><p>مسار قصير ومستقيم بأقل عدد ممكن من الأكواع، وعزل كامل للخط النحاسي، وميل مستمر لخط التصريف حتى لا يرجع الماء إلى الغرفة. أي كوع زائد أو عزل ناقص يظهر أثره في فاتورة الكهرباء أولًا.</p></div>
+      <div class="card"><div class="ic">٥</div><h3>الصيانة الدورية</h3><p>تنظيف الفلتر كل أسبوعين في موسم التشغيل، وغسل الوحدة الخارجية مرة في السنة على الأقل. الفلتر المسدود وحده يخفض كفاءة التبريد بنسبة ملحوظة ويجعل الوحدة تعمل أطول لتحقيق نفس الدرجة.</p></div>
+      <div class="card"><div class="ic">٦</div><h3>الحمل الحراري الخفي</h3><p>المطبخ المفتوح على الغرفة، والسخان الكهربائي، والنوافذ الزجاجية الكبيرة غير المعزولة، كلها أحمال يجب أن تدخل في الحساب. الغرفة التي تحتوي على مصدر حرارة دائم تحتاج سعة أعلى من غرفة بنفس المساحة خالية منه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="asela">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">أسئلة</div>
+      <h2>أسئلة تُسأل قبل الشراء</h2>
+    </div>
+    <details><summary>من أين جاء رقم ٦٠٠ BTU لكل متر مربع؟</summary><p>الرقم وسط بين الأرقام الشائعة في جداول التكييف: بعض الجداول تستخدم ٥٠٠ BTU للمتر في المناخ المعتدل، وأخرى تصل إلى ٧٠٠ في المناخ الحار. ٦٠٠ يصلح كبداية في مناخ صيفي حار ورطب، ثم تُعدَّل النتيجة بعوامل الشمس والعزل والدور. الغرفة المعزولة جيدًا والمظللة تنزل تحت هذا الرقم، والغرفة العلوية بجدار زجاجي جنوبي تتجاوزه بوضوح.</p></details>
+    <details><summary>لماذا تُقرَّب السعة لأعلى إلى سعة قياسية؟</summary><p>لأن الوحدات تُصنع بسعات محددة: ٩٠٠٠ و١٢٠٠٠ و١٨٠٠٠ و٢٤٠٠٠ وهكذا. وحدة أصغر من الحمل المطلوب تعمل بلا توقف ولا تصل إلى الدرجة المطلوبة، بينما وحدة أكبر قليلًا تصل إلى الدرجة ثم تفصل، وهذا أفضل من العكس. لذلك تُقرَّب النتيجة دائمًا لأقرب سعة قياسية أعلى.</p></details>
+    <details><summary>هل الوحدة الأكبر أفضل دائمًا؟</summary><p>لا. الوحدة الأكبر بكثير من الحمل تبرّد بسرعة ثم تفصل قبل أن تنزع الرطوبة من الهواء، فتصبح الغرفة باردة ورطبة في الوقت نفسه. كما أن التشغيل المتقطع المتكرر يستهلك أكثر ويقصّر عمر الضاغط. الزيادة المعقولة هي درجة قياسية واحدة عند الضرورة، لا أكثر.</p></details>
+    <details><summary>كيف أترجم BTU إلى حصان؟</summary><p>الحصان في سوق التكييف المصري يُقدَّر بحوالي ٨٠٠٠ BTU، أي أن ١٢٠٠٠ BTU تعادل ١٫٥ حصان، و١٨٠٠٠ BTU تعادل ٢٫٢٥ حصان، و٢٤٠٠٠ BTU تعادل ٣ حصان. الرقم في الحاسبة تقريبي، ويُستخدم للمقارنة بين الموديلات، أما القرار النهائي فيُبنى على السعة بالـ BTU المكتوبة على لوحة الوحدة.</p></details>
+    <details><summary>الغرفة كبيرة جدًا، هل تكفي وحدة واحدة؟</summary><p>إذا تجاوز الحمل ٦٠٠٠٠ BTU فالأفضل وحدتان موزعتان على الغرفة بدل وحدة واحدة ضخمة، لأن التوزيع يحقق تجانسًا في الحرارة ويسمح بتشغيل وحدة واحدة في الأوقات المعتدلة. الحاسبة تنبّهك عند تجاوز هذا الحد وتذكر عدد الوحدات المقترح.</p></details>
+    <details><summary>هل أحتاج حسابًا هندسيًا كاملًا؟</summary><p>للمساكن العادية تكفي هذه الحاسبة. أما الأماكن التي تحتوي على أحمال كبيرة أو غير معتادة، مثل صالات الخوادم أو المطابخ التجارية أو القاعات ذات الواجهات الزجاجية الكاملة، فتحتاج حساب أحمال هندسيًا يراعي عدد مرات تغيير الهواء والرطوبة والحمل الداخلي بالتفصيل.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <div>Eng Amer Karim · AK125 — حاسبة سعة التكييف</div>
+    <div class="links">
+      <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">الموقع</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+      <a href="https://github.com/amerkarimhm" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast">تم النسخ</div>
+<script>
+(function(){
+  "use strict";
+  var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(s){return String(s).replace(/[0-9]/g,function(d){return AR[+d];});}
+  function fmt(n,dec){
+    dec=dec||0;
+    var s=Math.abs(n).toFixed(dec);
+    var parts=s.split(".");
+    parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,"٬");
+    return (n<0?"−":"")+ar(parts.join("٫"));
+  }
+  function fmtM(n){ // metres, one decimal max
+    var s=(Math.round(n*10)/10).toFixed(1).replace(/\.0$/,"");
+    return ar(s.replace(".","٫"))+" م";
+  }
+
+  var STD=[9000,12000,18000,24000,30000,36000,48000,60000];
+  var SUN={shade:0.90,side:1.00,south:1.10,roof:1.20};
+  var INS={good:0.92,avg:1.00,poor:1.10};
+  var FLR={ground:0.97,mid:1.00,top:1.08};
+  var SUNN={shade:"مظللة",side:"شرق أو غرب",south:"جنوبية",roof:"سقف مباشر"};
+  var INSN={good:"جيد",avg:"متوسط",poor:"ضعيف"};
+  var FLRN={ground:"أرضي",mid:"متوسط",top:"الأخير"};
+
+  var state={len:4,wid:3.5,hgt:2.7,sun:"side",ins:"avg",flr:"mid",ppl:2,dev:1};
+
+  function compute(st){
+    var area=st.len*st.wid;
+    var base=area*600;
+    var hMul=1+Math.max(0,st.hgt-2.7)*0.12;
+    var sMul=SUN[st.sun], iMul=INS[st.ins], fMul=FLR[st.flr];
+    var v0=base, v1=v0*hMul, v2=v1*sMul, v3=v2*iMul, v4=v3*fMul;
+    var pplX=Math.max(0,st.ppl-2)*600, devX=st.dev*400;
+    var raw=v4+pplX+devX;
+    var units=Math.ceil(raw/60000);
+    var per=raw/units, rec=60000;
+    for(var i=0;i<STD.length;i++){ if(STD[i]>=per){ rec=STD[i]; break; } }
+    return {
+      area:area, base:base, hMul:hMul, hAdd:v1-v0, sunMul:sMul, sunAdd:v2-v1,
+      insMul:iMul, insAdd:v3-v2, flrMul:fMul, flrAdd:v4-v3,
+      pplX:pplX, devX:devX, raw:raw, units:units, rec:rec,
+      ton:rec/12000, hp:rec/8000,
+      unitType: rec<=24000?"وحدة شباك أو سبليت":"سبليت فقط"
+    };
+  }
+
+  function setSeg(id,val){
+    var box=document.getElementById(id);
+    if(!box) return;
+    var bs=box.querySelectorAll("button");
+    for(var i=0;i<bs.length;i++){ bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-v")===val?"true":"false"); }
+  }
+
+  var els={};
+  ["len","wid","hgt","ppl","dev"].forEach(function(k){ els[k]=document.getElementById(k); });
+  var out={btuOut:"btuOut",tonOut:"tonOut",hpOut:"hpOut",stdOut:"stdOut",unitOut:"unitOut",
+    areaOut:"areaOut",rawOut:"rawOut",breakList:"breakList",warnBox:"warnBox",scaleFill:"scaleFill"};
+
+  function render(){
+    var r=compute(state);
+    els.len.value=state.len; els.wid.value=state.wid; els.hgt.value=state.hgt;
+    els.ppl.value=state.ppl; els.dev.value=state.dev;
+    document.getElementById("lenV").textContent=fmtM(state.len);
+    document.getElementById("widV").textContent=fmtM(state.wid);
+    document.getElementById("hgtV").textContent=fmtM(state.hgt);
+    document.getElementById("pplV").textContent=fmt(state.ppl);
+    document.getElementById("devV").textContent=fmt(state.dev);
+    setSeg("sunSeg",state.sun); setSeg("insSeg",state.ins); setSeg("flrSeg",state.flr);
+
+    document.getElementById("btuOut").textContent=fmt(r.raw);
+    document.getElementById("tonOut").textContent=fmt(r.ton,2);
+    document.getElementById("hpOut").textContent=fmt(r.hp,2);
+    var stdTxt=fmt(r.rec)+" BTU"+(r.units>1?" × "+fmt(r.units):"");
+    document.getElementById("stdOut").textContent=stdTxt;
+    document.getElementById("unitOut").textContent=r.unitType;
+    document.getElementById("areaOut").textContent=fmt(r.area,1)+" م²";
+    document.getElementById("rawOut").textContent=fmt(r.raw)+" BTU";
+
+    var pct=Math.max(0,Math.min(1,r.raw/60000))*100;
+    document.getElementById("scaleFill").style.width=pct.toFixed(1)+"%";
+
+    function unit(v){ var s=sign(v); return s==="بدون تغيير"?s:s+" BTU"; }
+    function sign(v){ return v===0?"بدون تغيير":(v>0?"+":"−")+fmt(Math.abs(v)); }
+    function ltr(s){ return '<bdi dir="ltr">'+s+'</bdi>'; }
+    var rows=[
+      ["الحمل الأساسي: "+ltr(fmt(r.area,1)+" م² × ٦٠٠"), fmt(r.base)+" BTU", false],
+      ["ارتفاع السقف "+ltr("×"+fmt(r.hMul,3)), unit(r.hAdd), true],
+      ["الشمس: "+SUNN[state.sun]+" "+ltr("×"+fmt(r.sunMul,3)), unit(r.sunAdd), true],
+      ["العزل: "+INSN[state.ins]+" "+ltr("×"+fmt(r.insMul,3)), unit(r.insAdd), true],
+      ["الدور: "+FLRN[state.flr]+" "+ltr("×"+fmt(r.flrMul,3)), unit(r.flrAdd), true],
+      ["الأفراد فوق اثنين: "+ltr(fmt(Math.max(0,state.ppl-2))+" × ٦٠٠"), unit(r.pplX), true],
+      ["الأجهزة: "+ltr(fmt(state.dev)+" × ٤٠٠"), unit(r.devX), true],
+      ["الإجمالي قبل التقريب", fmt(r.raw)+" BTU", false]
+    ];
+    var html="";
+    for(var i=0;i<rows.length;i++){
+      var c=rows[i][1].charAt(0)==="−"?"#ffc0ad":(rows[i][1]==="بدون تغيير"?"#9db9c6":"var(--cy)");
+      var b=rows[i][2]?"font-weight:700;color:"+c+";":"";
+      html+='<li><span>'+rows[i][0]+'</span><b style="'+b+'">'+rows[i][1]+'</b></li>';
+    }
+    document.getElementById("breakList").innerHTML=html;
+
+    var wb=document.getElementById("warnBox");
+    if(r.units>1){
+      wb.hidden=false;
+      wb.textContent="الغرفة تحتاج "+fmt(r.units)+" وحدات من سعة "+fmt(r.rec)+" BTU لكل واحدة، موزعة على مساحتين متقاربتين، لأن وحدة واحدة بهذا الحمل تعمل بكفاءة أقل وتوزّع الهواء بشكل غير متجانس.";
+    } else if(state.hgt>3.2){
+      wb.hidden=false;
+      wb.textContent="السقف مرتفع: "+fmtM(state.hgt)+" يعني حجم هواء أكبر بنسبة "+fmt((r.hMul-1)*100)+"٪، وقد تحتاج وحدة أعلى درجة من النتيجة إذا كانت الغرفة مفتوحة على مساحة أخرى.";
+    } else {
+      wb.hidden=true;
+    }
+
+    var t=document.getElementById("sceneTemp");
+    if(t){ t.textContent=ar(String(Math.max(16,Math.round(24-((r.raw-8000)/4000))))); }
+    window.__takyeef=window.__takyeef||{};
+    window.__takyeef.last=r;
+    if(window.__cost) window.__cost(r);
+    window.__takyeef.state=Object.assign({},state);
+    return r;
+  }
+
+  /* audio */
+  var sndOn=true, actx=null;
+  function ac(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ actx=null; } } return actx; }
+  function tone(freq,dur,type,vol,delay){
+    if(!sndOn) return; var c=ac(); if(!c) return;
+    var t0=c.currentTime+(delay||0);
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||"sine"; o.frequency.setValueAtTime(freq,t0);
+    g.gain.setValueAtTime(0,t0);
+    g.gain.linearRampToValueAtTime(vol||0.05,t0+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0+dur+0.02);
+  }
+  function click(){ tone(520,0.07,"triangle",0.035); }
+  function chime(){ tone(660,0.14,"sine",0.05,0); tone(880,0.16,"sine",0.045,0.1); }
+  var sb=document.getElementById("sndBtn");
+  sb.addEventListener("click",function(){
+    sndOn=!sndOn; sb.setAttribute("aria-pressed",sndOn?"true":"false");
+    sb.textContent="الصوت: "+(sndOn?"مفتوح":"مقفول"); if(sndOn) click();
+  });
+
+  /* inputs */
+  els.len.addEventListener("input",function(){ state.len=+this.value; render(); });
+  els.wid.addEventListener("input",function(){ state.wid=+this.value; render(); });
+  els.hgt.addEventListener("input",function(){ state.hgt=+this.value; render(); });
+  els.ppl.addEventListener("input",function(){ state.ppl=+this.value; render(); click(); });
+  els.dev.addEventListener("input",function(){ state.dev=+this.value; render(); click(); });
+
+  function segBind(id,key){
+    var box=document.getElementById(id);
+    box.addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b) return;
+      state[key]=b.getAttribute("data-v"); render(); click();
+    });
+  }
+  segBind("sunSeg","sun"); segBind("insSeg","ins"); segBind("flrSeg","flr");
+
+  var PRESETS={
+    bed:{len:4,wid:3.5,hgt:2.7,sun:"side",ins:"avg",flr:"mid",ppl:2,dev:1},
+    living:{len:6,wid:5,hgt:2.9,sun:"south",ins:"avg",flr:"mid",ppl:4,dev:2},
+    office:{len:8,wid:6,hgt:3.0,sun:"side",ins:"avg",flr:"mid",ppl:3,dev:3},
+    small:{len:3,wid:3,hgt:2.6,sun:"shade",ins:"good",flr:"mid",ppl:1,dev:1}
+  };
+  document.getElementById("presets").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    var p=PRESETS[b.getAttribute("data-p")]; if(!p) return;
+    state=Object.assign({},p); render(); click();
+  });
+
+  document.getElementById("resetBtn").addEventListener("click",function(){
+    state={len:4,wid:3.5,hgt:2.7,sun:"side",ins:"avg",flr:"mid",ppl:2,dev:1};
+    render(); click();
+  });
+
+  function toast(msg){
+    var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("on");
+    clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove("on"); },1900);
+  }
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    var r=compute(state);
+    var txt="سعة التكييف المطلوبة لغرفة "+fmt(state.len,1)+" × "+fmt(state.wid,1)+" م (مساحة "+fmt(r.area,1)+" م²):\n"
+      +"الحمل المحسوب: "+fmt(r.raw)+" BTU\n"
+      +"أقرب سعة قياسية: "+fmt(r.rec)+" BTU"+(r.units>1?" × "+fmt(r.units)+" وحدات":"")+"\n"
+      +"طن التبريد: "+fmt(r.ton,2)+" — قدرة الحصان: "+fmt(r.hp,2)+"\n"
+      +"نوع الوحدة: "+r.unitType+"\n"
+      +"Eng Amer Karim · AK125";
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast("تم نسخ النتيجة"); chime(); },
+        function(){ fallback(txt); });
+    } else { fallback(txt); }
+    function fallback(t){
+      var ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); toast("تم نسخ النتيجة"); chime(); }catch(e){ toast("تعذّر النسخ"); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* standard table */
+  (function(){
+    var tb=document.getElementById("stdTable"), html="";
+    for(var i=0;i<STD.length;i++){
+      var c=STD[i];
+      html+="<tr><td><b>"+fmt(c)+"</b></td><td>"+fmt(c/12000,2)+"</td><td>"+fmt(c/8000,2)+"</td><td>حتى "+fmt(c/600)+" م²</td><td>"+(c<=24000?"شباك أو سبليت":"سبليت")+"</td></tr>";
+    }
+    tb.innerHTML=html;
+  })();
+
+  window.__takyeef={compute:compute,render:render,state:state,setState:function(s){state=Object.assign({},state,s);return render();},STD:STD};
+  render();
+})();
+
+  /* ===== طبقة الكميات والتكلفة ===== */
+  (function(){
+    var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+    function ar(s){return String(s).replace(/[0-9]/g,function(d){return AR[+d];});}
+    function fmt(n,dec){ dec=dec||0; var s=Math.abs(n).toFixed(dec); var p=s.split("."); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"٬"); return (n<0?"−":"")+ar(p.join("٫")); }
+    function fmtM(n){ var s=(Math.round(n*10)/10).toFixed(1).replace(/\.0$/,""); return ar(s.replace(".","٫"))+" م"; }
+    function chime(){}
+    var PRICE=[[12000,28000,34000],[18000,38000,46000],[24000,52000,62000],[30000,65000,78000],[36000,78000,94000],[48000,105000,126000]];
+    var RATE={pipe:250,wire:20,brk:400,sup:400,lab:1500};
+    var EER={std:2.8,inv:3.6};
+    var cs={kind:"std",pipe:4,wire:6,hrs:8,days:30,tariff:2.2,pUnit:0};
+    function g(id){ return document.getElementById(id); }
+    function rowFor(rec){ for(var i=0;i<PRICE.length;i++){ if(PRICE[i][0]>=rec) return PRICE[i]; } return PRICE[PRICE.length-1]; }
+    function priceOf(rec,kind){ var r=rowFor(rec); return kind==="inv"?r[2]:r[1]; }
+    function computeCost(rec){
+      var row=rowFor(rec);
+      var unit=cs.pUnit>0?cs.pUnit:(cs.kind==="inv"?row[2]:row[1]);
+      var items=[["مواسير نحاس معزولة "+fmtM(cs.pipe)+" × ٢٥٠",cs.pipe*RATE.pipe],
+                 ["كابل كهرباء "+fmtM(cs.wire)+" × ٢٠",cs.wire*RATE.wire],
+                 ["حوامل تثبيت",RATE.sup],["قاطع أوتوماتيك",RATE.brk],["مصنعية تركيب",RATE.lab]];
+      var inst=0; for(var i=0;i<items.length;i++) inst+=items[i][1];
+      var total=unit+inst;
+      var kw=rec/3412/EER[cs.kind];
+      var kwh=kw*cs.hrs*cs.days;
+      var mCost=kwh*cs.tariff;
+      var kwS=rec/3412/EER.std, kwI=rec/3412/EER.inv;
+      var mStd=kwS*cs.hrs*cs.days*cs.tariff, mInv=kwI*cs.hrs*cs.days*cs.tariff;
+      var saveYear=(mStd-mInv)*12;
+      var payback=saveYear>0?(row[2]-row[1])/saveYear:0;
+      return {rec:rec,row:row,unit:unit,items:items,inst:inst,total:total,perBtu:total/rec,
+              kw:kw,kwh:kwh,mCost:mCost,mStd:mStd,mInv:mInv,saveYear:saveYear,payback:payback,
+              market:row[cs.kind==="inv"?2:1]};
+    }
+    function setSeg(id,v){ var b=g(id).getElementsByTagName("button"); for(var i=0;i<b.length;i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-v")===v?"true":"false"); }
+    window.__cost=function(r){
+      var c=computeCost(r.rec);
+      g("kindSeg").getElementsByTagName("button");
+      setSeg("kindSeg",cs.kind);
+      g("pipeV").textContent=fmtM(cs.pipe); g("wireV").textContent=fmtM(cs.wire);
+      g("hrsV").textContent=fmt(cs.hrs)+" ساعة"; g("daysV").textContent=fmt(cs.days)+" يوم";
+      g("tariffV").textContent=fmt(cs.tariff,2)+" جنيه";
+      g("pUnitV").textContent=cs.pUnit>0?fmt(cs.pUnit)+" جنيه":"سعر السوق";
+      g("totOut").textContent=fmt(c.total);
+      g("unitPOut").textContent=fmt(c.unit);
+      g("instOut").textContent=fmt(c.inst);
+      var h1="";
+      for(var i=0;i<c.items.length;i++) h1+='<li><span>'+c.items[i][0]+'</span><b>'+fmt(c.items[i][1])+' جنيه</b></li>';
+      h1+='<li><span>إجمالي التركيب</span><b style="color:var(--cy)">'+fmt(c.inst)+' جنيه</b></li>';
+      g("instList").innerHTML=h1;
+      var h2='<li><span>قدرة السحب</span><b>'+fmt(c.kw,2)+' ك.و</b></li>'
+           +'<li><span>الاستهلاك الشهري</span><b>'+fmt(c.kwh)+' ك.و.س</b></li>'
+           +'<li><span>تكلفة الكهرباء شهريًا</span><b>'+fmt(c.mCost)+' جنيه</b></li>'
+           +'<li><span>تكلفة الصيف (٤ شهور)</span><b>'+fmt(c.mCost*4)+' جنيه</b></li>';
+      if(cs.kind==="inv"){ h2+='<li><span>وفرك عن العادي سنويًا</span><b style="color:var(--cy)">'+fmt(c.saveYear)+' جنيه</b></li>'
+                             +'<li><span>استرداد فرق السعر</span><b>'+fmt(c.payback,1)+' سنة</b></li>'; }
+      else { h2+='<li><span>لو كانت إنفرتر كنت هتوفر</span><b>'+fmt(c.saveYear)+' جنيه/سنة</b></li>'
+                +'<li><span>استرداد فرق الإنفرتر</span><b>'+fmt(c.payback,1)+' سنة</b></li>'; }
+      g("elecList").innerHTML=h2;
+      var w=g("costWarn"), msgs=[];
+      if(cs.pipe<3) msgs.push("أقل من ٣ م مواسير مش عملي — الوحدة هتتحرك عن مكانها ومسار التصريف هيبقى طويل.");
+      if(cs.hrs>12 && c.rec>24000) msgs.push("وحدة "+fmt(c.rec)+" BTU بتشغيل "+fmt(c.hrs)+" ساعة/يوم — راجع عزل الغرفة الأول قبل ما تكبّر الوحدة، التكلفة الشهرية هتطلع "+fmt(c.mCost)+" جنيه.");
+      if(cs.pUnit>0 && cs.pUnit<0.5*c.market) msgs.push("السعر اللي كتبته "+fmt(cs.pUnit)+" جنيه أقل من نص سعر السوق ("+fmt(c.market)+") — اتأكد إنه شامل الوحدة والضمان ومش سعر مبدئي.");
+      if(msgs.length){ w.hidden=false; w.textContent=msgs.join(" "); } else { w.hidden=true; }
+      g("costNote").textContent="السعة المستخدمة "+fmt(c.rec)+" BTU ("+fmt(c.rec/12000,2)+" طن) · "+fmt(c.perBtu,1)+" جنيه لكل BTU · الأسعار تقديرية لسوق مصري ومتغيرة، والأرقام دي للمقارنة مش عرض سعر نهائي.";
+      window.__takyeef.cost=c;
+      return c;
+    };
+    function bind(id,key,fn){
+      var el=g(id);
+      el.addEventListener("input",function(){ cs[key]=fn?fn(+this.value):+this.value; if(window.__takyeef.last) window.__cost(window.__takyeef.last); });
+    }
+    bind("pipe","pipe"); bind("wire","wire"); bind("hrs","hrs"); bind("days","days"); bind("tariff","tariff"); bind("pUnit","pUnit");
+    var kb=g("kindSeg").getElementsByTagName("button");
+    for(var i=0;i<kb.length;i++) kb[i].addEventListener("click",function(){
+      cs.kind=this.getAttribute("data-v");
+      if(window.__takyeef.last) window.__cost(window.__takyeef.last);
+      if(typeof chime==="function") chime();
+    });
+    if(window.__takyeef && window.__takyeef.last) window.__cost(window.__takyeef.last);
+  })();
+
+</script>
+</body>
+</html>
