@@ -192,6 +192,7 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
     <div class="brand"><span class="badge">AK125</span> Eng Amer Karim</div>
     <nav class="mainnav">
       <a href="#calc">الحاسبة</a>
+      <a href="#cost">التكلفة</a>
       <a href="#jadwal">جدول السعات</a>
       <a href="#tarkeeb">التركيب</a>
       <a href="#asela">أسئلة</a>
@@ -331,6 +332,72 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
           <button class="btn" id="copyBtn" type="button">انسخ النتيجة</button>
           <button class="btn ghost" id="resetBtn" type="button">إعادة الضبط</button>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="cost">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">الكميات والتكلفة</div>
+      <h2>الوحدة بتتكلف كام في الحقيقة؟</h2>
+      <p>السعر اللي بتشوفه على الوحدة مش كل الفلوس. هنا تحسب سعر الوحدة بالسعة اللي طلعتلك، وبنود التركيب (مواسير نحاس وكابل وحوامل وقاطع ومصنعية)، وتكلفة الكهرباء الشهرية، والفرق بين الوحدة العادية والإنفرتر وسنين استرداد الفرق.</p>
+    </div>
+
+    <div class="calc">
+      <div class="panel">
+        <div class="field">
+          <label id="kindLbl">نوع الوحدة</label>
+          <div class="seg" id="kindSeg" role="group" aria-labelledby="kindLbl">
+            <button type="button" data-v="std" aria-pressed="true">عادي</button>
+            <button type="button" data-v="inv" aria-pressed="false">إنفرتر</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pipe">طول مواسير النحاس</label>
+          <div class="row"><input id="pipe" type="range" min="1" max="25" step="0.5" value="4"><span class="val" id="pipeV">٤ م</span></div>
+        </div>
+        <div class="field">
+          <label for="wire">طول كابل الكهرباء</label>
+          <div class="row"><input id="wire" type="range" min="1" max="40" step="1" value="6"><span class="val" id="wireV">٦ م</span></div>
+        </div>
+        <div class="field">
+          <label for="hrs">ساعات التشغيل في اليوم</label>
+          <div class="row"><input id="hrs" type="range" min="1" max="24" step="1" value="8"><span class="val" id="hrsV">٨ ساعات</span></div>
+        </div>
+        <div class="field">
+          <label for="days">أيام التشغيل في الشهر</label>
+          <div class="row"><input id="days" type="range" min="1" max="31" step="1" value="30"><span class="val" id="daysV">٣٠ يوم</span></div>
+        </div>
+        <div class="field">
+          <label for="tariff">سعر الكهرباء (جنيه لكل ك.و.س)</label>
+          <div class="row"><input id="tariff" type="range" min="0.5" max="10" step="0.05" value="2.2"><span class="val" id="tariffV">٢٫٢٠ جنيه</span></div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="pUnit">سعر الوحدة اللي لقيتها (جنيه) — سيبها صفر لسعر السوق</label>
+          <div class="row"><input id="pUnit" type="range" min="0" max="150000" step="500" value="0"><span class="val" id="pUnitV">سعر السوق</span></div>
+        </div>
+      </div>
+
+      <div class="res" id="costCard">
+        <div class="lab">إجمالي اللي هتدفعه</div>
+        <div class="big"><span id="totOut">٠</span><small>جنيه</small></div>
+        <div class="alt">
+          <div><b id="unitPOut">٠</b><span>سعر الوحدة</span></div>
+          <div><b id="instOut">٠</b><span>التركيب</span></div>
+        </div>
+        <div class="break">
+          <h4>بنود التركيب</h4>
+          <ul id="instList"></ul>
+        </div>
+        <div class="break">
+          <h4>الكهرباء</h4>
+          <ul id="elecList"></ul>
+        </div>
+        <div id="costWarn" class="note warn" hidden></div>
+        <div class="note" id="costNote"></div>
       </div>
     </div>
   </div>
@@ -514,6 +581,7 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
     if(t){ t.textContent=ar(String(Math.max(16,Math.round(24-((r.raw-8000)/4000))))); }
     window.__takyeef=window.__takyeef||{};
     window.__takyeef.last=r;
+    if(window.__cost) window.__cost(r);
     window.__takyeef.state=Object.assign({},state);
     return r;
   }
@@ -609,6 +677,82 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
   window.__takyeef={compute:compute,render:render,state:state,setState:function(s){state=Object.assign({},state,s);return render();},STD:STD};
   render();
 })();
+
+  /* ===== طبقة الكميات والتكلفة ===== */
+  (function(){
+    var PRICE=[[12000,28000,34000],[18000,38000,46000],[24000,52000,62000],[30000,65000,78000],[36000,78000,94000],[48000,105000,126000]];
+    var RATE={pipe:250,wire:20,brk:400,sup:400,lab:1500};
+    var EER={std:2.8,inv:3.6};
+    var cs={kind:"std",pipe:4,wire:6,hrs:8,days:30,tariff:2.2,pUnit:0};
+    function g(id){ return document.getElementById(id); }
+    function rowFor(rec){ for(var i=0;i<PRICE.length;i++){ if(PRICE[i][0]>=rec) return PRICE[i]; } return PRICE[PRICE.length-1]; }
+    function priceOf(rec,kind){ var r=rowFor(rec); return kind==="inv"?r[2]:r[1]; }
+    function computeCost(rec){
+      var row=rowFor(rec);
+      var unit=cs.pUnit>0?cs.pUnit:(cs.kind==="inv"?row[2]:row[1]);
+      var items=[["مواسير نحاس معزولة "+fmtM(cs.pipe)+" × ٢٥٠",cs.pipe*RATE.pipe],
+                 ["كابل كهرباء "+fmtM(cs.wire)+" × ٢٠",cs.wire*RATE.wire],
+                 ["حوامل تثبيت",RATE.sup],["قاطع أوتوماتيك",RATE.brk],["مصنعية تركيب",RATE.lab]];
+      var inst=0; for(var i=0;i<items.length;i++) inst+=items[i][1];
+      var total=unit+inst;
+      var kw=rec/3412/EER[cs.kind];
+      var kwh=kw*cs.hrs*cs.days;
+      var mCost=kwh*cs.tariff;
+      var kwS=rec/3412/EER.std, kwI=rec/3412/EER.inv;
+      var mStd=kwS*cs.hrs*cs.days*cs.tariff, mInv=kwI*cs.hrs*cs.days*cs.tariff;
+      var saveYear=(mStd-mInv)*12;
+      var payback=saveYear>0?(row[2]-row[1])/saveYear:0;
+      return {rec:rec,row:row,unit:unit,items:items,inst:inst,total:total,perBtu:total/rec,
+              kw:kw,kwh:kwh,mCost:mCost,mStd:mStd,mInv:mInv,saveYear:saveYear,payback:payback,
+              market:row[cs.kind==="inv"?2:1]};
+    }
+    function setSeg(id,v){ var b=g(id).getElementsByTagName("button"); for(var i=0;i<b.length;i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-v")===v?"true":"false"); }
+    window.__cost=function(r){
+      var c=computeCost(r.rec);
+      g("kindSeg").getElementsByTagName("button");
+      setSeg("kindSeg",cs.kind);
+      g("pipeV").textContent=fmtM(cs.pipe); g("wireV").textContent=fmtM(cs.wire);
+      g("hrsV").textContent=fmt(cs.hrs)+" ساعة"; g("daysV").textContent=fmt(cs.days)+" يوم";
+      g("tariffV").textContent=fmt(cs.tariff,2)+" جنيه";
+      g("pUnitV").textContent=cs.pUnit>0?fmt(cs.pUnit)+" جنيه":"سعر السوق";
+      g("totOut").textContent=fmt(c.total);
+      g("unitPOut").textContent=fmt(c.unit);
+      g("instOut").textContent=fmt(c.inst);
+      var h1="";
+      for(var i=0;i<c.items.length;i++) h1+='<li><span>'+c.items[i][0]+'</span><b>'+fmt(c.items[i][1])+' جنيه</b></li>';
+      h1+='<li><span>إجمالي التركيب</span><b style="color:var(--cy)">'+fmt(c.inst)+' جنيه</b></li>';
+      g("instList").innerHTML=h1;
+      var h2='<li><span>قدرة السحب</span><b>'+fmt(c.kw,2)+' ك.و</b></li>'
+           +'<li><span>الاستهلاك الشهري</span><b>'+fmt(c.kwh)+' ك.و.س</b></li>'
+           +'<li><span>تكلفة الكهرباء شهريًا</span><b>'+fmt(c.mCost)+' جنيه</b></li>'
+           +'<li><span>تكلفة الصيف (٤ شهور)</span><b>'+fmt(c.mCost*4)+' جنيه</b></li>';
+      if(cs.kind==="inv"){ h2+='<li><span>وفرك عن العادي سنويًا</span><b style="color:var(--cy)">'+fmt(c.saveYear)+' جنيه</b></li>'
+                             +'<li><span>استرداد فرق السعر</span><b>'+fmt(c.payback,1)+' سنة</b></li>'; }
+      else { h2+='<li><span>لو كانت إنفرتر كنت هتوفر</span><b>'+fmt(c.saveYear)+' جنيه/سنة</b></li>'
+                +'<li><span>استرداد فرق الإنفرتر</span><b>'+fmt(c.payback,1)+' سنة</b></li>'; }
+      g("elecList").innerHTML=h2;
+      var w=g("costWarn"), msgs=[];
+      if(cs.pipe<3) msgs.push("أقل من ٣ م مواسير مش عملي — الوحدة هتتحرك عن مكانها ومسار التصريف هيبقى طويل.");
+      if(cs.hrs>12 && c.rec>24000) msgs.push("وحدة "+fmt(c.rec)+" BTU بتشغيل "+fmt(c.hrs)+" ساعة/يوم — راجع عزل الغرفة الأول قبل ما تكبّر الوحدة، التكلفة الشهرية هتطلع "+fmt(c.mCost)+" جنيه.");
+      if(cs.pUnit>0 && cs.pUnit<0.5*c.market) msgs.push("السعر اللي كتبته "+fmt(cs.pUnit)+" جنيه أقل من نص سعر السوق ("+fmt(c.market)+") — اتأكد إنه شامل الوحدة والضمان ومش سعر مبدئي.");
+      if(msgs.length){ w.hidden=false; w.textContent=msgs.join(" "); } else { w.hidden=true; }
+      g("costNote").textContent="السعة المستخدمة "+fmt(c.rec)+" BTU ("+fmt(c.rec/12000,2)+" طن) · "+fmt(c.perBtu,1)+" جنيه لكل BTU · الأسعار تقديرية لسوق مصري ومتغيرة، والأرقام دي للمقارنة مش عرض سعر نهائي.";
+      window.__takyeef.cost=c;
+      return c;
+    };
+    function bind(id,key,fn){
+      var el=g(id);
+      el.addEventListener("input",function(){ cs[key]=fn?fn(+this.value):+this.value; if(window.__takyeef.last) window.__cost(window.__takyeef.last); });
+    }
+    bind("pipe","pipe"); bind("wire","wire"); bind("hrs","hrs"); bind("days","days"); bind("tariff","tariff"); bind("pUnit","pUnit");
+    var kb=g("kindSeg").getElementsByTagName("button");
+    for(var i=0;i<kb.length;i++) kb[i].addEventListener("click",function(){
+      cs.kind=this.getAttribute("data-v");
+      if(window.__takyeef.last) window.__cost(window.__takyeef.last);
+      if(typeof chime==="function") chime();
+    });
+  })();
+
 </script>
 </body>
 </html>
